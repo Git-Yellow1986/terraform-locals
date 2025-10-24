@@ -1,7 +1,7 @@
 resource "aws_instance" "terraform" {
   count         = length(var.instance_names)
   instance_type = var.instance_names[count.index] == "mysql" ? "t3.small" : "t3.micro"
-  ami = data.aws_ami.expense.id
+  ami           = data.aws_ami.expense.id
 
   tags = merge(
     var.common_tags,
